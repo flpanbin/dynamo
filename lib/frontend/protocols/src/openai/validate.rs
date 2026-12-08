@@ -494,18 +494,23 @@ pub fn validate_messages(messages: &[ChatCompletionRequestMessage]) -> Result<()
     }
     // Prior assistant tool-call messages in the request must carry arguments
     // as a JSON object string; reject bad non-empty shapes before chat-template rendering.
-    // This was caught in MiniMax-M3 multi-turn tool-call tests
-    for (message_index, message) in messages.iter().enumerate() {
-        if let ChatCompletionRequestMessage::Assistant(assistant) = message
-            && let Some(tool_calls) = &assistant.tool_calls
-        {
-            for (tool_call_index, tool_call) in tool_calls.iter().enumerate() {
-                validate_json_object_string(
-                    &tool_call.function.arguments,
-                    format!(
-                        "`messages[{message_index}].tool_calls[{tool_call_index}].function.arguments`"
-                    ),
-                )?;
+    // This was caught in MiniMax-M3 multi-turn tool-call tests.
+    // When strict preflight is disabled, defer to the model's prompt renderer:
+    // some native formatters (e.g. Kimi K3) intentionally accept non-object or
+    // malformed argument strings and render them verbatim in a raw JSON block.
+    if !*DISABLE_OPENAI_STRICT_SCHEMA_VALIDATION {
+        for (message_index, message) in messages.iter().enumerate() {
+            if let ChatCompletionRequestMessage::Assistant(assistant) = message
+                && let Some(tool_calls) = &assistant.tool_calls
+            {
+                for (tool_call_index, tool_call) in tool_calls.iter().enumerate() {
+                    validate_json_object_string(
+                        &tool_call.function.arguments,
+                        format!(
+                            "`messages[{message_index}].tool_calls[{tool_call_index}].function.arguments`"
+                        ),
+                    )?;
+                }
             }
         }
     }

@@ -281,6 +281,9 @@ impl<T: OpenAIStopConditionsProvider> StopConditionsProvider for T {
             stop_token_ids_hidden: None,
             ignore_eos,
             max_thinking_tokens,
+            // Internal frontend-only field; set later by the preprocessor for inline-
+            // reasoning parsers. Never derived from a client request.
+            stop_exempt_until: None,
         })
     }
 }

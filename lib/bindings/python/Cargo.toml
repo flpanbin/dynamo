@@ -178,3 +178,6 @@ tikv-jemalloc-ctl = { version = "0.6", default-features = false }
 inherits = "release"
 debug = true
 strip = false
+
+[patch.crates-io]
+dynamo-renderer = { git = "ssh://git@github.com/flpanbin/frontend-crates.git", branch = "fix/kvv-k3-tool-args-10.7.1" }

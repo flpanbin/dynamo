@@ -3032,8 +3032,7 @@ dependencies = [
 [[package]]
 name = "dynamo-renderer"
 version = "10.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2c8426227ac6b90de3236f6d8f610004ae457802575086fa9f87dec7f91d15d"
+source = "git+ssh://git@github.com/flpanbin/frontend-crates.git?branch=fix%2Fkvv-k3-tool-args-10.7.1#c6f486d4d818472fb7950e71a88c6156af3ea6a7"
 dependencies = [
  "aho-corasick",
  "anyhow",

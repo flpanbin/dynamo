@@ -180,4 +180,6 @@ debug = true
 strip = false
 
 [patch.crates-io]
-dynamo-renderer = { git = "ssh://git@github.com/flpanbin/frontend-crates.git", branch = "fix/kvv-k3-tool-args-10.7.1" }
+dynamo-renderer = { git = "ssh://git@github.com/flpanbin/frontend-crates.git", rev = "299fa896bcd91e9585683add575b21d54a19bef2" }
+dynamo-parsers-v2 = { git = "ssh://git@github.com/flpanbin/frontend-crates.git", rev = "299fa896bcd91e9585683add575b21d54a19bef2" }
+dynamo-structural-tag = { git = "ssh://git@github.com/flpanbin/frontend-crates.git", rev = "299fa896bcd91e9585683add575b21d54a19bef2" }
